@@ -9,7 +9,13 @@
   <meta property="og:description" content="سوّي وصولات احترافية لمحلك أو بيجك بثواني، أرسلها واتساب، اطبعها PDF، وتابع الديون بكل سهولة." />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#059669" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M18 14v36l4-2 4 2 4-2 4 2 4-2 4 2 4-2V14l-4 2-4-2-4 2-4-2-4 2-4-2-4 2z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M24 25h16M24 33h16M24 41h10' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="وصل" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <style>
     :root {
       --bg: #f4f6f5;
@@ -626,6 +632,169 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Pro & Install UI */
+    .btn-pro {
+      border: 1px solid #d97706;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+    }
+    .btn-pro:hover { opacity: 0.94; }
+    .btn-pro.unlocked {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #059669;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+    }
+    .btn-install {
+      border: 1px solid var(--primary);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+      padding: 7px 11px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-install:hover { background: color-mix(in srgb, var(--primary) 20%, transparent); }
+    .swatch.pro-locked { position: relative; opacity: 0.78; }
+    .swatch.pro-locked::after {
+      content: "★";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #fde68a;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+    .pro-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: fadeUp 0.18s ease-out;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .perk-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .perk-list li { display: flex; align-items: center; gap: 8px; }
+    .perk-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #166534;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .pay-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: color-mix(in srgb, #f59e0b 12%, var(--bg));
+      border: 1px solid color-mix(in srgb, #d97706 40%, var(--border));
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .code-row { display: flex; gap: 8px; margin-top: 8px; }
+    .ios-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 800;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     /* Print */
     @media print {
       body, html { background: #ffffff !important; }
@@ -653,7 +822,7 @@
         </div>
       </div>
 
-      <div class="header-controls">
+      <div class="header-actions">
         <nav class="nav-tabs" aria-label="التنقل الرئيسي">
           <button id="tab-builder" data-tab="builder" class="tab-btn active">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
@@ -670,6 +839,13 @@
             <span id="nav-ledger-count" class="badge-count tabular">0</span>
           </button>
         </nav>
+        <button id="btn-install-app" class="btn-install" title="تثبيت التطبيق على جهازك">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          تثبيت
+        </button>
+        <button id="btn-open-pro" class="btn-pro">
+          <span id="btn-pro-label">ترقية Pro</span>
+        </button>
         <button id="btn-theme" class="icon-btn" title="تغيير المظهر (ليلي / نهاري)" aria-label="تغيير المظهر">
           <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
           <svg id="theme-icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -739,11 +915,15 @@
             <div class="divider-top">
               <div style="display:flex;align-items:center;gap:10px;">
                 <span class="muted-text">لون الوصل:</span>
-                <div id="color-swatches" class="swatches">
-                  <button type="button" class="swatch" data-color="#059669" style="background:#059669" title="زمردي"></button>
-                  <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8" title="أزرق رسمي"></button>
-                  <button type="button" class="swatch" data-color="#b45309" style="background:#b45309" title="ذهبي دافئ"></button>
-                  <button type="button" class="swatch" data-color="#18181b" style="background:#18181b" title="فحمي أنيق"></button>
+                <div id="color-swatches" class="swatches" style="flex-wrap:wrap;">
+                  <button type="button" class="swatch" data-color="#059669" style="background:#059669" title="زمردي (مجاني)"></button>
+                  <button type="button" class="swatch" data-color="#1d4ed8" style="background:#1d4ed8" title="أزرق رسمي (مجاني)"></button>
+                  <button type="button" class="swatch" data-color="#b45309" style="background:#b45309" title="ذهبي دافئ (مجاني)"></button>
+                  <button type="button" class="swatch" data-color="#18181b" style="background:#18181b" title="فحمي أنيق (مجاني)"></button>
+                  <button type="button" class="swatch pro-swatch" data-pro="1" data-color="#881337" style="background:#881337" title="عنابي ملكي (Pro)"></button>
+                  <button type="button" class="swatch pro-swatch" data-pro="1" data-color="#5b21b6" style="background:#5b21b6" title="بنفسجي راقي (Pro)"></button>
+                  <button type="button" class="swatch pro-swatch" data-pro="1" data-color="#0f766e" style="background:#0f766e" title="تيل بحري (Pro)"></button>
+                  <button type="button" class="swatch pro-swatch" data-pro="1" data-color="#334155" style="background:#334155" title="سليت احترافي (Pro)"></button>
                 </div>
               </div>
               <div style="display:flex;align-items:center;gap:6px;">
@@ -865,9 +1045,11 @@
             <div class="divider-top">
               <label class="check-label">
                 <input id="inv-watermark" type="checkbox" checked />
-                إظهار توقيع «تم الإنشاء عبر وصل» (النسخة المجانية)
+                إظهار توقيع «تم الإنشاء عبر وصل»
               </label>
-              <span class="pro-chip">إزالتها ميزة Pro مقترحة</span>
+              <button id="btn-watermark-pro" type="button" class="btn btn-sm" style="gap:4px;">
+                إزالة التوقيع <span class="pro-tag">PRO</span>
+              </button>
             </div>
           </div>
         </div>
@@ -905,6 +1087,11 @@
             <button data-filter="partial" class="filter-btn">جزئي</button>
             <button data-filter="unpaid" class="filter-btn">آجل</button>
           </div>
+          <button id="btn-export-csv" type="button" class="btn btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            تصدير Excel
+            <span id="export-pro-tag" class="pro-tag">PRO</span>
+          </button>
         </div>
         <div id="history-list" class="stack" style="gap:10px;"></div>
       </div>
@@ -945,15 +1132,126 @@
     وصل — كل بياناتك تُحفظ محلياً على جهازك فقط لخصوصيتك وسرعة الاستخدام.
   </footer>
 
+  <!-- Pro Upgrade Modal -->
+  <div id="modal-pro" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="pro-modal-title" class="modal-title">الترقية إلى وصل Pro</h3>
+          <p class="muted-text" style="margin:3px 0 0;">دفعة واحدة فقط — بدون اشتراك شهري</p>
+        </div>
+        <button id="btn-close-pro" type="button" class="icon-btn" style="width:32px;height:32px;" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div id="pro-already-active" class="hidden" style="text-align:center;padding:18px 8px;">
+        <div style="font-size:38px;line-height:1.2;">✓</div>
+        <div style="font-size:16px;font-weight:800;margin-top:8px;color:var(--success);">نسخة وصل Pro مفعّلة على جهازك!</div>
+        <p class="muted-text" style="margin:6px 0 16px;">شكراً لدعمك — جميع الميزات الاحترافية مفتوحة إلك بدون قيود.</p>
+        <button id="btn-pro-done" type="button" class="btn btn-primary" style="width:100%;justify-content:center;">رجوع للتطبيق</button>
+      </div>
+
+      <div id="pro-locked-content">
+        <ul class="perk-list">
+          <li><span class="perk-check">✓</span><span>إزالة توقيع <strong>«تم الإنشاء عبر وصل»</strong> من الفواتير وواتساب</span></li>
+          <li><span class="perk-check">✓</span><span>فتح <strong>4 ألوان ملكية إضافية</strong> لتخصيص وصولات محلك</span></li>
+          <li><span class="perk-check">✓</span><span><strong>تصدير السجل ودفتر الديون</strong> إلى ملف Excel (CSV) بضغطة زر</span></li>
+          <li><span class="perk-check">✓</span><span>دعم ميزة <strong>العمل بدون إنترنت</strong> كتطبيق مثبت على موبايلك</span></li>
+        </ul>
+
+        <div class="pay-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <strong>السعر:</strong>
+            <strong id="pro-price-label" class="tabular" style="font-size:15px;">10,000 د.ع لمرة واحدة</strong>
+          </div>
+          <div id="pro-zaincash-info" class="muted-text" style="line-height:1.6;">
+            الدفع عبر <strong>ZainCash</strong> أو <strong>Qi Card</strong>. اضغط الزر جوه حتى تطلب كود التفعيل على واتساب وندزه إلك فوراً.
+          </div>
+          <div id="pro-zaincash-copy-row" class="code-row hidden">
+            <input id="pro-zaincash-num-display" class="input tabular" type="text" readonly dir="ltr" style="text-align:center;font-weight:700;" />
+            <button id="btn-copy-zaincash" type="button" class="btn btn-sm">نسخ الرقم</button>
+          </div>
+        </div>
+
+        <button id="btn-order-pro-wa" type="button" class="btn btn-wa" style="width:100%;justify-content:center;padding:11px;font-size:14px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+          اطلب كود التفعيل عبر واتساب
+        </button>
+
+        <div class="divider-top" style="flex-direction:column;align-items:stretch;">
+          <label for="pro-code-input" class="field-label" style="margin:0;">عندك كود تفعيل؟ دخّله هنا:</label>
+          <div class="code-row" style="margin-top:0;">
+            <input id="pro-code-input" class="input tabular" type="text" dir="ltr" placeholder="WASL-XXXX-XXXX" style="text-align:center;letter-spacing:1px;text-transform:uppercase;font-weight:700;" />
+            <button id="btn-activate-pro" type="button" class="btn btn-primary">تفعيل</button>
+          </div>
+          <p id="pro-code-error" class="hidden" style="margin:2px 0 0;font-size:12px;color:var(--danger);font-weight:600;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS / Manual Install Modal -->
+  <div id="modal-install" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="install-modal-title" class="modal-title">تثبيت تطبيق «وصل» على موبايلك</h3>
+          <p class="muted-text" style="margin:3px 0 0;">يشتغل سريع وبدون إنترنت كأنه تطبيق من المتجر</p>
+        </div>
+        <button id="btn-close-install" type="button" class="icon-btn" style="width:32px;height:32px;" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="stack" style="gap:10px;">
+        <div class="ios-step"><span class="step-num">1</span><span>افتح الرابط من متصفح <strong>Safari</strong> (آيفون) أو <strong>Chrome</strong> (أندرويد).</span></div>
+        <div class="ios-step"><span class="step-num">2</span><span>اضغط زر <strong>المشاركة (Share)</strong> بالأسفل، أو قائمة النقاط الثلاث <strong>(⋮)</strong> بأندرويد.</span></div>
+        <div class="ios-step"><span class="step-num">3</span><span>اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> (Add to Home Screen) ثم <strong>إضافة</strong>.</span></div>
+      </div>
+      <button id="btn-install-ok" type="button" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px;">فهمت، تمام!</button>
+    </div>
+  </div>
+
   <div id="toast-container" class="no-print"></div>
 
   <script>
     (function () {
       const STORAGE_KEY = 'wasl_invoice_app_v1';
       const THEME_KEY = 'wasl_theme_v1';
+      const PRO_KEY = 'wasl_pro_unlocked_v1';
+
+      // ======================================================
+      // إعدادات البيع والدفع (عدّل رقم الواتساب وزين كاش هنا)
+      // ======================================================
+      const PRO_CONFIG = {
+        whatsappNumber: '', // مثال: '9647701234567' (بدون + أو مسافات)
+        zaincashNumber: '', // مثال: '0780 123 4567'
+        priceLabel: '10,000 د.ع لمرة واحدة',
+        // بصمات SHA-256 فقط لأكواد التفعيل (لا تكتب الأكواد النصية هنا أبداً)
+        codeHashes: [
+          '2e044a60da264d43aa284130566bb07197d7d750ba5e0390fb1dbb213c7389da',
+          '8991e114c5dbbd0c07b76b82154dd4a5f1db59dcbf1fcf38a615bb173d96e683',
+          '99f8d6a48097c08a4b3638fcf4542fb334031ba19ba178bbeed0fd91bf6e4716',
+          '96eadc9bb0ba6d7335616622ac2ee2836aa6c9cdd93cb9838da4740433f0064f',
+          'da3368f3bfb29473667756a5d3ad2101c1a501d2aa484d9dcd8adfa6860741a3',
+          '30a56b1222c8279579caf16ce4a1a1e24538211254d2d22dbc02d5f4f543cbf9',
+          'b6da0ad76fc25e6bc7ab614c1a219652c194d562e4ae8033fb4f8a7acb2e059c',
+          'd47691fc57fe5eeedd890f451faef30e31cea2a518a84eeaf3893f192413b4ce',
+          'd119eee4947a3661e6816e08b092f7950c05ae9e35c9652cfaf2b8c096c71fb4',
+          '067c68e150bc7e3f18a0588fc91b0cb0a1de4a1a29eb50f390d14ea545c5b688'
+        ]
+      };
+
+      function isPro() {
+        return localStorage.getItem(PRO_KEY) === '1';
+      }
+
+      async function sha256Hex(str) {
+        const enc = new TextEncoder().encode(str);
+        const buf = await crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
       let historyFilter = 'all';
       let mobilePane = 'form';
       let editingInvoiceId = null;
+      let deferredInstallPrompt = null;
 
       function applyTheme(mode) {
         const isDark = mode === 'dark';
@@ -1557,7 +1855,88 @@
           saveState(); renderPreview();
         });
       });
+      function updateProUI() {
+        const pro = isPro();
+        const proBtn = document.getElementById('btn-open-pro');
+        const proLabel = document.getElementById('btn-pro-label');
+        proBtn.classList.toggle('unlocked', pro);
+        proLabel.textContent = pro ? 'Pro مفعّل ✓' : 'ترقية Pro';
+
+        document.querySelectorAll('#color-swatches button[data-pro="1"]').forEach(btn => {
+          btn.classList.toggle('pro-locked', !pro);
+        });
+
+        const wmCheck = document.getElementById('inv-watermark');
+        const wmBtn = document.getElementById('btn-watermark-pro');
+        if (!pro) {
+          state.draft.showWatermark = true;
+          wmCheck.checked = true;
+          wmBtn.classList.remove('hidden');
+        } else {
+          wmBtn.classList.add('hidden');
+        }
+
+        document.getElementById('export-pro-tag').classList.toggle('hidden', pro);
+        document.getElementById('pro-price-label').textContent = PRO_CONFIG.priceLabel;
+        document.getElementById('pro-already-active').classList.toggle('hidden', !pro);
+        document.getElementById('pro-locked-content').classList.toggle('hidden', pro);
+
+        const zcRow = document.getElementById('pro-zaincash-copy-row');
+        const zcInfo = document.getElementById('pro-zaincash-info');
+        if (PRO_CONFIG.zaincashNumber) {
+          document.getElementById('pro-zaincash-num-display').value = PRO_CONFIG.zaincashNumber;
+          zcRow.classList.remove('hidden');
+          zcInfo.innerHTML = 'حوّل المبلغ إلى رقم <strong>ZainCash</strong> التالي، وبعدها أرسل صورة التحويل على واتساب حتى ندزلك كود التفعيل فوراً:';
+        } else {
+          zcRow.classList.add('hidden');
+          zcInfo.innerHTML = 'الدفع عبر <strong>ZainCash</strong> أو <strong>Qi Card</strong>. اضغط الزر جوه حتى تطلب كود التفعيل على واتساب وندزه إلك فوراً.';
+        }
+      }
+
+      function openProModal() {
+        updateProUI();
+        document.getElementById('pro-code-error').classList.add('hidden');
+        document.getElementById('modal-pro').classList.remove('hidden');
+      }
+      function closeProModal() {
+        document.getElementById('modal-pro').classList.add('hidden');
+      }
+
+      function exportInvoicesToCSV() {
+        if (!isPro()) {
+          openProModal();
+          toast('تصدير Excel متاح في نسخة وصل Pro');
+          return;
+        }
+        const headers = ['رقم الوصل', 'النوع', 'التاريخ', 'اسم الزبون', 'رقم الهاتف', 'العنوان', 'العملة', 'المجموع الفرعي', 'الخصم', 'التوصيل', 'الإجمالي', 'الواصل', 'المتبقي', 'الحالة', 'ملاحظات'];
+        const csvEsc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const rows = [headers.map(csvEsc).join(',')];
+        state.invoices.forEach(inv => {
+          const t = calcTotals(inv);
+          const st = statusBadgeInfo(inv.status).label;
+          rows.push([
+            inv.number, inv.type, inv.date, inv.customerName, inv.customerPhone, inv.customerAddress,
+            inv.currency, t.subtotal, t.discountVal, t.delivery, t.total, t.paid, t.remaining, st, inv.notes
+          ].map(csvEsc).join(','));
+        });
+        const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `wasl-invoices-${todayISO()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast('تم تصدير السجل ودفتر الديون لملف Excel (CSV)', 'success');
+      }
+
       document.querySelectorAll('#color-swatches button').forEach(btn => btn.addEventListener('click', () => {
+        if (btn.dataset.pro === '1' && !isPro()) {
+          openProModal();
+          toast('الألوان الملكية الإضافية ضمن نسخة وصل Pro');
+          return;
+        }
         state.business.color = btn.dataset.color;
         saveState(); syncFormFromState();
       }));
@@ -1592,7 +1971,17 @@
           saveState(); renderPreview();
         });
       });
-      document.getElementById('inv-watermark').addEventListener('change', (e) => { state.draft.showWatermark = e.target.checked; saveState(); renderPreview(); });
+      document.getElementById('inv-watermark').addEventListener('change', (e) => {
+        if (!e.target.checked && !isPro()) {
+          e.target.checked = true;
+          openProModal();
+          toast('إزالة توقيع «وصل» متاحة في نسخة Pro');
+          return;
+        }
+        state.draft.showWatermark = e.target.checked;
+        saveState(); renderPreview();
+      });
+      document.getElementById('btn-watermark-pro').addEventListener('click', openProModal);
       document.getElementById('btn-add-item').addEventListener('click', () => { state.draft.items.push({ name: '', qty: 1, price: 0 }); saveState(); renderItemsEditor(); renderPreview(); });
 
       document.getElementById('btn-new-invoice').addEventListener('click', () => {
@@ -1603,7 +1992,7 @@
           customerName: '', customerPhone: '', customerAddress: '',
           items: [{ name: '', qty: 1, price: 0 }],
           discount: 0, discountType: 'amount', delivery: 0, status: 'paid', paidAmount: 0,
-          notes: state.draft.notes || '', showWatermark: state.draft.showWatermark !== false
+          notes: state.draft.notes || '', showWatermark: isPro() ? (state.draft.showWatermark !== false) : true
         };
         saveState(); syncFormFromState();
         toast(`تم فتح وصل جديد #${numStr}`);
@@ -1636,6 +2025,7 @@
 
       document.getElementById('history-search').addEventListener('input', renderHistory);
       document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => { historyFilter = btn.dataset.filter; renderHistory(); }));
+      document.getElementById('btn-export-csv').addEventListener('click', exportInvoicesToCSV);
 
       document.getElementById('btn-open-manual-debt').addEventListener('click', () => document.getElementById('manual-debt-form').classList.toggle('hidden'));
       document.getElementById('btn-cancel-manual-debt').addEventListener('click', () => document.getElementById('manual-debt-form').classList.add('hidden'));
@@ -1650,7 +2040,7 @@
           currency: state.draft.currency || 'د.ع', customerName: name, customerPhone: phone, customerAddress: '',
           items: [{ name: note || 'دين مسجل يدوياً', qty: 1, price: amount }],
           discount: 0, discountType: 'amount', delivery: 0, status: 'unpaid', paidAmount: 0,
-          notes: note, showWatermark: state.draft.showWatermark !== false
+          notes: note, showWatermark: isPro() ? (state.draft.showWatermark !== false) : true
         });
         saveState();
         ['md-name', 'md-phone', 'md-amount', 'md-note'].forEach(id => document.getElementById(id).value = '');
@@ -1659,6 +2049,92 @@
         toast(`تم تسجيل دين على ${name}`, 'success');
       });
 
+      // Pro Modal events
+      document.getElementById('btn-open-pro').addEventListener('click', openProModal);
+      document.getElementById('btn-close-pro').addEventListener('click', closeProModal);
+      document.getElementById('btn-pro-done').addEventListener('click', closeProModal);
+      document.getElementById('modal-pro').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-pro') closeProModal();
+      });
+      document.getElementById('btn-copy-zaincash').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(PRO_CONFIG.zaincashNumber);
+          toast('تم نسخ رقم ZainCash', 'success');
+        } catch (e) { toast('انسخ الرقم يدوياً من المربع', 'error'); }
+      });
+      document.getElementById('btn-order-pro-wa').addEventListener('click', () => {
+        const msg = `مرحباً، أريد شراء كود تفعيل نسخة *وصل Pro* (${PRO_CONFIG.priceLabel}).\nاسم محلي: ${state.business.name || 'غير محدد'}`;
+        const wa = normalizePhoneForWhatsApp(PRO_CONFIG.whatsappNumber);
+        const url = wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank', 'noopener');
+      });
+      document.getElementById('btn-activate-pro').addEventListener('click', async () => {
+        const errEl = document.getElementById('pro-code-error');
+        const rawCode = (document.getElementById('pro-code-input').value || '').trim().toUpperCase();
+        errEl.classList.add('hidden');
+        if (!rawCode) {
+          errEl.textContent = 'الرجاء إدخال كود التفعيل أولاً.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        try {
+          const hash = await sha256Hex(rawCode);
+          if (PRO_CONFIG.codeHashes.includes(hash)) {
+            localStorage.setItem(PRO_KEY, '1');
+            state.draft.showWatermark = false;
+            saveState();
+            updateProUI();
+            syncFormFromState();
+            toast('مبروك! تم تفعيل وصل Pro بنجاح 🎉', 'success');
+          } else {
+            errEl.textContent = 'كود التفعيل غير صحيح، تأكد من كتابته مثل WASL-XXXX-XXXX.';
+            errEl.classList.remove('hidden');
+          }
+        } catch (e) {
+          errEl.textContent = 'المتصفح لا يدعم التحقق المشفّر — افتح الموقع عبر HTTPS.';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      // PWA Install handling
+      const installBtn = document.getElementById('btn-install-app');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) installBtn.classList.add('hidden');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        installBtn.classList.remove('hidden');
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        installBtn.classList.add('hidden');
+        toast('تم تثبيت تطبيق وصل على جهازك بنجاح!', 'success');
+      });
+      installBtn.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') deferredInstallPrompt = null;
+        } else {
+          document.getElementById('modal-install').classList.remove('hidden');
+        }
+      });
+      document.getElementById('btn-close-install').addEventListener('click', () => document.getElementById('modal-install').classList.add('hidden'));
+      document.getElementById('btn-install-ok').addEventListener('click', () => document.getElementById('modal-install').classList.add('hidden'));
+      document.getElementById('modal-install').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-install') document.getElementById('modal-install').classList.add('hidden');
+      });
+
+      // Register Service Worker for offline PWA support
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Boot
+      updateProUI();
       switchTab('builder');
       updateMobilePane();
       syncFormFromState();
